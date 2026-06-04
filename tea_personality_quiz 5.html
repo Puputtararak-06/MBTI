@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>โฮงน้ำชาแม่หลวง | คุณเป็นชาแบบไหน?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 228, 170, 0.95), transparent 32%),
+        radial-gradient(circle at 85% 10%, rgba(156, 96, 42, 0.2), transparent 30%),
+        linear-gradient(135deg, #f5ead8, #fffdf8 48%, #f2dcc0);
+      color: #3b2a1d;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(132, 86, 40, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(132, 86, 40, 0.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+
+    .page {
+      width: min(980px, 92%);
+      margin: 0 auto;
+      padding: 32px 0 56px;
+      animation: pageEnter 680ms cubic-bezier(.18, .9, .24, 1.15) both;
+    }
+
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(78, 45, 21, 0.95), rgba(166, 102, 45, 0.94)),
+        url("https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1200&q=80");
+      background-size: cover;
+      background-position: center;
+      color: #fffaf0;
+      padding: 44px 34px;
+      border: 1px solid rgba(255, 246, 220, 0.28);
+      border-radius: 32px;
+      box-shadow: 0 24px 70px rgba(70, 42, 20, 0.24);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      animation: popStage 640ms cubic-bezier(.18, .9, .24, 1.15) 80ms both;
+    }
+
+    .hero::after {
+      content: "🍵";
+      position: absolute;
+      right: 28px;
+      top: 16px;
+      font-size: 86px;
+      opacity: 0.18;
+      transform: rotate(-12deg);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 640px;
+      font-size: 1.05rem;
+      opacity: 0.95;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(128, 88, 48, 0.16);
+      border-radius: 28px;
+      padding: 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 54px rgba(91, 57, 28, 0.1);
+      backdrop-filter: blur(14px);
+      animation: popStage 560ms cubic-bezier(.18, .9, .24, 1.15) both;
+    }
+
+    .card:nth-of-type(2) {
+      animation-delay: 170ms;
+    }
+
+    .card:nth-of-type(4) {
+      animation-delay: 260ms;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      color: #5c361b;
+    }
+
+    .story-card {
+      min-height: min(720px, calc(100vh - 54px));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(12px, 2.5vw, 26px);
+      background: rgba(255, 253, 247, 0.72);
+    }
+
+    .story-card .section-title {
+      display: none;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    label {
+      font-weight: 700;
+      color: #5a3a25;
+    }
+
+    input,
+    select {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 14px;
+      border: 1px solid #dec6a6;
+      border-radius: 14px;
+      font-size: 1rem;
+      background: #fffdf9;
+      color: #3b2a1d;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #a66b35;
+      box-shadow: 0 0 0 4px rgba(166, 107, 53, 0.12);
+    }
+
+    .story {
+      background: #fff6df;
+      border-left: 6px solid #c58b47;
+      padding: 16px 18px;
+      border-radius: 18px;
+      margin: 18px 0;
+      color: #614325;
+    }
+
+    .story-slider {
+      border-radius: 28px;
+      padding: clamp(14px, 2.6vw, 28px);
+      margin: 0;
+      min-height: clamp(420px, 76vh, 650px);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      align-items: stretch;
+      background:
+        linear-gradient(135deg, rgba(255, 249, 232, 0.94), rgba(255, 255, 255, 0.95));
+      border: 1px solid rgba(197, 139, 71, 0.28);
+      box-shadow: 0 28px 80px rgba(91, 57, 28, 0.16);
+      transform-origin: center;
+    }
+
+    .story-page {
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(28px, 6vw, 64px);
+      border-radius: 26px;
+      background: linear-gradient(180deg, #fff6df, #fff2d0);
+      border: 1px solid rgba(197, 139, 71, 0.34);
+      color: #51341e;
+      font-size: clamp(1.55rem, 3.4vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.55;
+      transform-origin: center;
+      will-change: transform, opacity;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .story-page.is-popping {
+      animation: cardPop 440ms cubic-bezier(.2, 1.25, .26, 1) both;
+    }
+
+    .story-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: clamp(16px, 2.6vw, 28px);
+    }
+
+    .story-progress {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #8b6a4e;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .story-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #dec6a6;
+      transition: 0.2s ease;
+    }
+
+    .story-dot.active {
+      width: 24px;
+      background: #8b5e34;
+    }
+
+    .story-controls button {
+      min-width: 128px;
+      box-shadow: 0 12px 26px rgba(122, 75, 36, 0.18);
+    }
+
+    .quiz-area {
+      display: none;
+    }
+
+    .quiz-area.show {
+      display: block;
+      animation: popStage 420ms cubic-bezier(.18, .9, .24, 1.15) both;
+    }
+
+    .question {
+      padding: 24px;
+      border: 1px solid #ead7bd;
+      border-radius: 26px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 250, 240, 0.94));
+      margin: 18px 0;
+      box-shadow: 0 12px 30px rgba(105, 63, 28, 0.07);
+      transform-origin: center top;
+    }
+
+    .question.quiz-pop,
+    .story.quiz-pop {
+      opacity: 0;
+      animation: cardPop 520ms cubic-bezier(.18, 1.08, .24, 1.12) both;
+      animation-delay: calc(var(--pop-index, 0) * 72ms);
+    }
+
+    .question h3 {
+      margin: 0 0 14px;
+      color: #4d2f1c;
+      font-size: 1.08rem;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .choice {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      border: 2px solid #ecdac2;
+      border-radius: 22px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.92);
+      transition: 0.22s ease;
+      font-weight: 650;
+      position: relative;
+      overflow: hidden;
+      transform-origin: center;
+    }
+
+    .choice.choice-pop {
+      animation: choicePop 430ms cubic-bezier(.18, 1.2, .24, 1.12) both;
+      animation-delay: calc((var(--pop-index, 0) * 72ms) + (var(--choice-index, 0) * 42ms) + 120ms);
+    }
+
+    .choice:hover {
+      transform: translateY(-2px);
+      border-color: #c58b47;
+      box-shadow: 0 12px 28px rgba(104, 64, 30, 0.12);
+    }
+
+    .choice.selected { transform: scale(1.018); border-color: #8b5e34; background: linear-gradient(135deg, #fffaf0, #fff1d6); box-shadow: 0 18px 38px rgba(139, 94, 52, 0.2); animation: selectedPop 300ms cubic-bezier(.18, 1.35, .24, 1.1); }
+
+    .choice.selected::before { content:''; position:absolute; inset:0; background: linear-gradient(90deg, rgba(197, 139, 71, 0.18), transparent 42%); pointer-events:none; }
+
+    .choice input {
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: #9d642f;
+      position: relative;
+      z-index: 1;
+    }
+
+    .choice span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .choice small {
+      display: block;
+      margin-top: 4px;
+      color: #8b6a4e;
+      font-weight: 400;
+    }
+
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s ease;
+      transform-origin: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5e34, #c58b47);
+      color: white;
+      box-shadow: 0 10px 24px rgba(122, 75, 36, 0.22);
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      min-height: 48px;
+    }
+
+    .btn-secondary {
+      background: #f0dfc6;
+      color: #5c361b;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(1px) scale(0.96);
+    }
+
+    .result {
+      display: none;
+      padding: 28px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #fff8e8, #ffffff);
+      border: 2px solid #d9b77d;
+      box-shadow: 0 18px 48px rgba(91, 57, 28, 0.13);
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result.show,
+    .result.result-pop {
+      animation: resultPop 620ms cubic-bezier(.18, 1.05, .24, 1.12) both;
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #efe0c6;
+      color: #5c361b;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: #6a3d1c;
+    }
+
+    .result h3 {
+      margin: 0 0 14px;
+      color: #9d642f;
+    }
+
+    .score-line {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .warning {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff0f0;
+      color: #9b2525;
+      border: 1px solid #ffc9c9;
+      font-weight: 700;
+    }
+
+    .warning.show {
+      display: block;
+    }
+
+    .warning.show,
+    .warning.warning-pop {
+      animation: shakePop 420ms ease both;
+    }
+
+    .score-map {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #ead7bd;
+    }
+
+    th {
+      background: #fff3d6;
+      color: #5c361b;
+    }
+
+    .footer-note {
+      color: #806047;
+      font-size: 0.95rem;
+      margin-top: 16px;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes popStage {
+      0% {
+        opacity: 0;
+        transform: translateY(26px) scale(0.94);
+      }
+
+      68% {
+        opacity: 1;
+        transform: translateY(-3px) scale(1.018);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardPop {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.9) rotate(-0.8deg);
+      }
+
+      70% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.025) rotate(0.35deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes choicePop {
+      0% {
+        opacity: 0;
+        transform: translateX(-14px) scale(0.9);
+      }
+
+      72% {
+        opacity: 1;
+        transform: translateX(3px) scale(1.018);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    @keyframes selectedPop {
+      0% {
+        transform: scale(0.96);
+      }
+
+      58% {
+        transform: scale(1.04);
+      }
+
+      100% {
+        transform: scale(1.018);
+      }
+    }
+
+    @keyframes resultPop {
+      0% {
+        opacity: 0;
+        transform: translateY(26px) scale(0.86) rotate(-1.2deg);
+      }
+
+      65% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.035) rotate(0.5deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    @keyframes shakePop {
+      0% {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+
+      30% {
+        opacity: 1;
+        transform: scale(1.02) translateX(-4px);
+      }
+
+      55% {
+        transform: scale(1.01) translateX(4px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateX(0);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card,
+      .hero,
+      .question,
+      .result {
+        border-radius: 20px;
+      }
+
+      .hero {
+        padding: 28px 22px;
+      }
+
+      .story-slider {
+        min-height: calc(100vh - 78px);
+        padding: 12px;
+        border-radius: 22px;
+      }
+
+      .story-page {
+        min-height: 0;
+        padding: 22px 14px;
+        border-radius: 20px;
+        font-size: clamp(1.22rem, 6vw, 1.72rem);
+        line-height: 1.58;
+      }
+
+      .story-controls {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 8px;
+      }
+
+      .story-progress {
+        width: 100%;
+        justify-content: center;
+        order: initial;
+        font-size: 0.86rem;
+      }
+
+      .story-controls button {
+        min-width: 88px;
+        padding: 11px 14px;
+      }
+
+      .story-card {
+        min-height: calc(100vh - 20px);
+        padding: 10px;
+      }
+
+      .choice {
+        grid-template-columns: auto 1fr;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 1ms !important;
+        animation-delay: 0ms !important;
+        scroll-behavior: auto !important;
+        transition-duration: 1ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>โฮงน้ำชาแม่หลวง</h1>
+      <p>คุณเป็นชาแบบไหน? มาค้นหาตัวตนผ่านการเลือกชาของคุณ ตอบคำถาม 9 ข้อ แล้วดูผลลัพธ์ท้ายแบบทดสอบได้เลย</p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">ข้อมูลผู้เล่น</h2>
+      <div class="form-grid">
+        <label>
+          ชื่อเล่น
+          <input id="nickname" type="text" placeholder="เช่น ฟิวส์" />
+        </label>
+
+        <label>
+          เพศ
+          <select id="gender">
+            <option value="">เลือกเพศ</option>
+            <option>ชาย</option>
+            <option>หญิง</option>
+            <option>ไม่ระบุ</option>
+          </select>
+        </label>
+
+        <label>
+          อายุ
+          <input id="age" type="number" min="1" placeholder="เช่น 18" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card story-card">
+      <h2 class="section-title">เริ่มเรื่อง</h2>
+
+      <div class="story-slider" id="storySlider">
+        <div class="story-page" id="storyPage"></div>
+        <div class="story-controls">
+          <button class="btn-secondary" type="button" id="storyPrevBtn">ย้อนกลับ</button>
+          <div class="story-progress" id="storyProgress"></div>
+          <button class="btn-primary" type="button" id="storyNextBtn">ถัดไป</button>
+        </div>
+      </div>
+
+      <div class="quiz-area" id="quizArea">
+        <form id="quizForm"></form>
+
+        <div class="warning" id="warningBox">กรุณาตอบคำถามให้ครบทั้ง 9 ข้อก่อนดูผลลัพธ์นะ</div>
+
+        <div class="actions">
+          <button class="btn-primary" type="button" id="submitBtn">ดูผลลัพธ์ของฉัน</button>
+          <button class="btn-secondary" type="button" id="resetBtn">เริ่มใหม่</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="result" id="resultBox">
+      <span class="result-badge" id="resultScore"></span>
+      <h2 id="resultTitle"></h2>
+      <h3 id="resultSubtitle"></h3>
+      <p id="resultDescription"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">ตารางช่วงคะแนน</h2>
+      <div class="score-map">
+        <table>
+          <thead>
+            <tr>
+              <th>คะแนนรวม</th>
+              <th>ผลลัพธ์ชา</th>
+              <th>บุคลิก</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>9–11</td>
+              <td>Boba Tea ชานมไข่มุก</td>
+              <td>สายเฟรนด์ลี่ ขี้เล่น แต่เลือกนะ</td>
+            </tr>
+            <tr>
+              <td>12–14</td>
+              <td>Lemon Tea ชามะนาว</td>
+              <td>สายพลังบวก ตัวชาร์จของแก๊ง</td>
+            </tr>
+            <tr>
+              <td>15–17</td>
+              <td>Thai Tea ชาไทย</td>
+              <td>สายนิ่ง เข้ม แต่ใจละมุน</td>
+            </tr>
+            <tr>
+              <td>18–20</td>
+              <td>Assam Tea ชาอัสสัม</td>
+              <td>สายสตรอง เดอะแบกที่ไว้ใจได้</td>
+            </tr>
+            <tr>
+              <td>21–23</td>
+              <td>Oolong Tea ชาอู่หลง</td>
+              <td>สายบาลานซ์ ปรับตัวเก่ง</td>
+            </tr>
+            <tr>
+              <td>24–26</td>
+              <td>Rose Tea ชากุหลาบ</td>
+              <td>สายโรแมนติก มั่นใจ และมีเสน่ห์</td>
+            </tr>
+            <tr>
+              <td>27–29</td>
+              <td>Osmanthus Tea ชาหอมหมื่นลี้</td>
+              <td>สายสุขุม นิ่ง แต่มีเสน่ห์มาก</td>
+            </tr>
+            <tr>
+              <td>30–32</td>
+              <td>Butterfly Pea Tea ชานมอัญชัน</td>
+              <td>สายอาร์ต เทสต์ดี มีสไตล์ชัด</td>
+            </tr>
+            <tr>
+              <td>33–34</td>
+              <td>Fruit Tea ชาผลไม้</td>
+              <td>สายครีเอทีฟ ไอเดียไม่เคยตัน</td>
+            </tr>
+            <tr>
+              <td>35–36</td>
+              <td>Matcha ชาเขียว / มัทฉะ</td>
+              <td>สายเป๊ะ ทำอะไรก็เอาให้สุด</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        title: 'คำถามที่ 1: สิ่งแรกที่ {name} สังเกตคือ...',
+        choices: [
+          { text: 'มีคนนั่งเยอะเลย บรรยากาศคึกคัก', score: 1, meaning: 'ชอบความสนุก เป็นกันเอง เข้ากับคนง่าย' },
+          { text: 'ร้านตกแต่งดูน่ารักนุ่มนิ่ม', score: 2, meaning: 'สนใจความน่ารัก บรรยากาศ และความรู้สึก' },
+          { text: 'บรรยากาศร้านดูอบอุ่น', score: 3, meaning: 'ชอบความมั่นคง สบายใจ และไว้ใจได้' },
+          { text: 'กลิ่นหอม ๆ ของใบชา', score: 4, meaning: 'ใส่ใจรายละเอียด คุณภาพ และสิ่งที่ลึกกว่าภายนอก' }
+        ]
+      },
+      {
+        title: 'คำถามที่ 2: พอเดินสำรวจร้าน {name} รู้สึกว่า...',
+        choices: [
+          { text: 'คนเยอะมาก ร้านนี้ต้องอร่อยแน่ ๆ', score: 1, meaning: 'เชื่อบรรยากาศและความนิยมจากคนรอบตัว' },
+          { text: 'มุมนี้ถ่ายรูปออกมาสวยแน่เลย', score: 2, meaning: 'มีเซนส์ ชอบความสวยงามและภาพรวม' },
+          { text: 'ร้านนี้ดูมีความเป็นระเบียบ', score: 3, meaning: 'ชอบความเรียบร้อย มั่นคง และเชื่อถือได้' },
+          { text: 'ดูมีเมนูแปลก ๆ น่าให้ลองหลายอย่าง', score: 4, meaning: 'ชอบลอง ชอบความใหม่ และไม่ชอบอะไรจำเจ' }
+        ]
+      },
+      {
+        story: '{name} เลือกที่นั่งเรียบร้อย พนักงานยื่นเมนูมาให้ ลองเปิดดูซิ... มีอะไรน่าสนใจบ้างนะ',
+        title: 'คำถามที่ 3: พอเปิดเมนู {name} จะดูอะไรก่อน?',
+        choices: [
+          { text: 'เมนูที่คุ้นเคย', score: 1, meaning: 'ชอบความมั่นใจ เรียบง่าย และไม่เสี่ยงมาก' },
+          { text: 'เมนูที่ตกแต่งสวย ๆ', score: 2, meaning: 'เลือกจากภาพลักษณ์ ความละมุน และความรู้สึก' },
+          { text: 'เมนูแนะนำ', score: 3, meaning: 'ชอบตัวเลือกที่ไว้ใจได้ มีคนคัดมาให้แล้ว' },
+          { text: 'เมนูใหม่ ๆ ที่ไม่เคยเห็น', score: 4, meaning: 'ชอบทดลอง มีความครีเอทีฟ และเปิดรับสิ่งใหม่' }
+        ]
+      },
+      {
+        title: 'คำถามที่ 4: {name} จะเลือกเมนูจากอะไร?',
+        choices: [
+          { text: 'ความรู้สึก', score: 1, meaning: 'ใช้อารมณ์ ความชอบ และความสบายใจนำ' },
+          { text: 'หน้าตาของเครื่องดื่ม', score: 2, meaning: 'ให้ค่ากับความสวยงามและประสบการณ์' },
+          { text: 'คุ้มค่าคุ้มราคา', score: 3, meaning: 'คิดเป็นระบบ มองความสมเหตุสมผล' },
+          { text: 'ส่วนผสม / คุณภาพ', score: 4, meaning: 'ใส่ใจรายละเอียดและมาตรฐานสูง' }
+        ]
+      },
+      {
+        title: 'คำถามที่ 5: ถ้าเพื่อนแนะนำเมนู {name} จะ...',
+        choices: [
+          { text: 'เอาโปรไหม หารกัน ๆ', score: 1, meaning: 'เฟรนด์ลี่ ชอบแชร์ ชอบบรรยากาศสนุก' },
+          { text: 'ขอดูรูปก่อนค่อยตัดสินใจ', score: 2, meaning: 'สนใจภาพรวม ความสวย และความรู้สึกแรกเห็น' },
+          { text: 'ถามว่าคุ้มไหม', score: 3, meaning: 'คิดเรื่องความคุ้มค่าและเหตุผลก่อนเลือก' },
+          { text: 'ถามว่ารสชาติเป็นยังไง', score: 4, meaning: 'สนใจคุณภาพ ประสบการณ์ และรายละเอียดจริง' }
+        ]
+      },
+      {
+        title: 'คำถามที่ 6: เวลาจะเลือกเมนู {name} จะ...',
+        choices: [
+          { text: 'เอาอันนี้เลย ดูน่าอร่อย', score: 1, meaning: 'ตัดสินใจง่าย สดใส เป็นธรรมชาติ' },
+          { text: 'เอาแก้วนี้แหละ เห็นปุ๊บชอบเลย', score: 2, meaning: 'มีเซนส์ เลือกจากความรู้สึกและภาพจำ' },
+          { text: 'เอาอันนี้แหละ คุ้มที่สุดละ', score: 3, meaning: 'ใช้เหตุผล คิดเรื่องความคุ้มค่า' },
+          { text: 'อันนี้ดีกว่า อยากลองอะไรใหม่ ๆ', score: 4, meaning: 'ชอบความแปลกใหม่ มีความครีเอทีฟ' }
+        ]
+      },
+      {
+        title: 'คำถามที่ 7: เครื่องดื่มมาแล้ว พอได้แก้วมาวางตรงหน้า {name} จะทำอะไรก่อน?',
+        choices: [
+          { text: 'รอไม่ไหว หยิบขึ้นมาจิบเลย', score: 1, meaning: 'เป็นธรรมชาติ เข้าถึงง่าย ใช้ความรู้สึกนำ' },
+          { text: 'ถ่ายรูปก่อนสิ! สวยขนาดนี้', score: 2, meaning: 'มีสไตล์ ชอบความสวยงามและโมเมนต์' },
+          { text: 'เช็กก่อนว่าตรงกับที่สั่งไหม', score: 3, meaning: 'รอบคอบ เป็นระบบ และไว้ใจได้' },
+          { text: 'ดมกลิ่นก่อน ดูว่ามีกลิ่นอะไรบ้าง', score: 4, meaning: 'ใส่ใจรายละเอียด ละเอียดอ่อน และพิถีพิถัน' }
+        ]
+      },
+      {
+        title: 'คำถามที่ 8: หลังจากจิบไปอึกแรก {name} รู้สึกว่า...',
+        choices: [
+          { text: 'ไม่ใช่แบบที่คิดไว้ แต่ก็โอเค', score: 1, meaning: 'ยืดหยุ่นง่าย ไม่ซีเรียส ปรับตัวได้' },
+          { text: 'รสชาติแปลกใหม่ดี ชอบ ๆ', score: 2, meaning: 'เปิดรับประสบการณ์ใหม่ สนุกกับความต่าง' },
+          { text: 'ดูคุ้มค่ามาก เลือกไม่ผิดเลยจริง ๆ', score: 3, meaning: 'มองคุณค่าและเหตุผลในการเลือก' },
+          { text: 'รสชาติตรงตามที่คาดไว้เลย', score: 4, meaning: 'มีมาตรฐานชัดและคาดหวังความแม่นยำ' }
+        ]
+      },
+      {
+        story: 'นั่งจิบชาไปเรื่อย ๆ บรรยากาศร้านนี้ดีจริง ๆ {name} รู้สึกว่าร้านนี้อาจจะกลายเป็นร้านประจำแล้วล่ะ',
+        title: 'คำถามที่ 9: ถ้ากลับมาร้านนี้อีกครั้ง {name} จะ...',
+        choices: [
+          { text: 'สั่งเมนูเดิมแน่นอน', score: 1, meaning: 'ชอบความคุ้นเคย มั่นใจในสิ่งที่เลือกแล้ว' },
+          { text: 'สลับไปมาระหว่างเมนูที่ชอบ', score: 2, meaning: 'มีบาลานซ์ระหว่างความคุ้นเคยกับความสนุก' },
+          { text: 'ลองเมนูอื่นดูบ้าง', score: 3, meaning: 'เปิดรับสิ่งใหม่ แต่ยังมีขอบเขต' },
+          { text: 'เน้นเมนูไม่ซ้ำ เปลี่ยนทุกรอบ', score: 4, meaning: 'ชอบค้นหา ชอบความหลากหลาย และมีไอเดียเยอะ' }
+        ]
+      }
+    ]
+
+    const results = [
+      {
+        min: 9,
+        max: 11,
+        title: 'Boba Tea ชานมไข่มุก',
+        subtitle: 'สายเฟรนด์ลี่ ขี้เล่น แต่เลือกนะ',
+        description: 'คุณเป็นคนเข้ากับคนง่าย คุยได้กับทุกคน และทำให้บรรยากาศรอบตัวสนุกขึ้นเสมอ คนมักรู้สึกสบายใจเวลาอยู่ใกล้คุณ แต่ถึงจะดูเป็นกันเองมาก ๆ คุณก็ไม่ได้เปิดใจให้ทุกคนง่ายขนาดนั้น'
+      },
+      {
+        min: 12,
+        max: 14,
+        title: 'Lemon Tea ชามะนาว',
+        subtitle: 'สายพลังบวก ตัวชาร์จของแก๊ง',
+        description: 'คุณเป็นคนสดใส พลังงานดี อยู่ด้วยแล้วรู้สึกเฟรชขึ้นแบบไม่รู้ตัว เวลาเพื่อนเหนื่อยหรือเครียด คุณมักเป็นคนที่ทำให้ทุกอย่างเบาลง'
+      },
+      {
+        min: 15,
+        max: 17,
+        title: 'Thai Tea ชาไทย',
+        subtitle: 'สายนิ่ง เข้ม แต่ใจละมุน',
+        description: 'คุณเป็นคนที่ภายนอกดูนิ่ง ดูมั่นใจ และค่อนข้างแข็งแรง แต่จริง ๆ ข้างในเป็นคนอบอุ่น ใจดี และแคร์คนรอบตัวมาก'
+      },
+      {
+        min: 18,
+        max: 20,
+        title: 'Assam Tea ชาอัสสัม',
+        subtitle: 'สายสตรอง เดอะแบกที่ไว้ใจได้',
+        description: 'คุณเป็นคนมั่นคง หนักแน่น และพึ่งพาได้มาก เวลามีเรื่องสำคัญหรือมีปัญหา คนมักนึกถึงคุณก่อน เพราะคุณให้ความรู้สึกว่าเอาอยู่เสมอ'
+      },
+      {
+        min: 21,
+        max: 23,
+        title: 'Oolong Tea ชาอู่หลง',
+        subtitle: 'สายบาลานซ์ ปรับตัวเก่ง',
+        description: 'คุณเป็นคนยืดหยุ่นและปรับตัวเก่งมาก เข้าได้กับคนหลายแบบ อยู่ได้กับหลายสถานการณ์ รู้ว่าเมื่อไหร่ควรจริงจังและเมื่อไหร่ควรปล่อยสบาย'
+      },
+      {
+        min: 24,
+        max: 26,
+        title: 'Rose Tea ชากุหลาบ',
+        subtitle: 'สายโรแมนติก มั่นใจ และมีเสน่ห์',
+        description: 'คุณเป็นคนมีเซนส์ รักความสวยงาม และใส่ใจความรู้สึกมาก มองเห็นคุณค่าของรายละเอียดเล็ก ๆ และให้ความสำคัญกับบรรยากาศดี ๆ รอบตัว'
+      },
+      {
+        min: 27,
+        max: 29,
+        title: 'Osmanthus Tea ชาหอมหมื่นลี้',
+        subtitle: 'สายสุขุม นิ่ง แต่มีเสน่ห์มาก',
+        description: 'คุณเป็นคนสุขุม พูดไม่เยอะ และค่อนข้างนิ่งในสายตาคนอื่น แต่ยิ่งได้รู้จักยิ่งรู้สึกว่ามีเสน่ห์มาก'
+      },
+      {
+        min: 30,
+        max: 32,
+        title: 'Butterfly Pea Tea ชานมอัญชัน',
+        subtitle: 'สายอาร์ต เทสต์ดี มีสไตล์ชัด',
+        description: 'คุณเป็นคนมีสไตล์และมีความเป็นตัวเองสูง ชอบอะไรที่มีดีไซน์ มีความหมาย หรือมีรายละเอียดซ่อนอยู่ มักมองอะไรในมุมที่คนอื่นไม่ทันเห็น'
+      },
+      {
+        min: 33,
+        max: 34,
+        title: 'Fruit Tea ชาผลไม้',
+        subtitle: 'สายครีเอทีฟ ไอเดียไม่เคยตัน',
+        description: 'คุณเป็นคนชอบคิด ชอบลอง และไม่ชอบอะไรจำเจ มีไอเดียใหม่ ๆ อยู่ตลอด มองโลกสนุกและต่างจากคนอื่นนิดนึง'
+      },
+      {
+        min: 35,
+        max: 36,
+        title: 'Matcha ชาเขียว / มัทฉะ',
+        subtitle: 'สายเป๊ะ ทำอะไรก็เอาให้สุด',
+        description: 'คุณเป็นคนละเอียดมาก ใส่ใจทุกดีเทล และไม่ค่อยปล่อยผ่านอะไรง่าย ๆ ถ้ารับผิดชอบอะไรแล้วมักอยากทำออกมาให้ดีที่สุด'
+      }
+    ]
+
+    const quizForm = document.getElementById('quizForm')
+    const nicknameInput = document.getElementById('nickname')
+    const warningBox = document.getElementById('warningBox')
+    const resultBox = document.getElementById('resultBox')
+    const resultScore = document.getElementById('resultScore')
+    const resultTitle = document.getElementById('resultTitle')
+    const resultSubtitle = document.getElementById('resultSubtitle')
+    const resultDescription = document.getElementById('resultDescription')
+    const storyPage = document.getElementById('storyPage')
+    const storyProgress = document.getElementById('storyProgress')
+    const storyPrevBtn = document.getElementById('storyPrevBtn')
+    const storyNextBtn = document.getElementById('storyNextBtn')
+    const quizArea = document.getElementById('quizArea')
+    const storySlides = [
+      'เชียงรายอากาศดีมากเลย ไม่แปลกใจทำไมเชียงรายถึงติดอันดับจังหวัดที่อากาศดีอันดับต้น ๆ แถมยังเป็นแหล่งปลูกชาที่ดีที่สุดในประเทศ',
+      'ต้องหาที่เย็น ๆ นั่งพักจิบชาสักหน่อยแล้ว',
+      'เอ๊ะ... ตรงนั้นใช่โฮงน้ำชาที่เขาว่ากันว่ามาเชียงรายต้องควรลองไปดูสักครั้งรึเปล่า',
+      'ขอลองเข้าไปดูดีกว่า',
+      '{name} เดินเข้าไปในร้าน พอเปิดประตูปุ๊บ กลิ่นหอมของชาก็ลอยขึ้นมาเตะจมูก'
+    ]
+    let storyIndex = 0
+    let quizStarted = false
+
+    function getName() {
+      return nicknameInput.value.trim() || 'ฟิวส์'
+    }
+
+    function restartPop(element, className = 'is-popping') {
+      if (!element) return
+      element.classList.remove(className)
+      void element.offsetWidth
+      element.classList.add(className)
+    }
+
+    function updateName() {
+      const name = getName()
+      document.querySelectorAll('[data-name]').forEach(el => {
+        el.textContent = name
+      })
+
+      renderStory()
+      if (quizStarted) {
+        renderQuestions()
+      }
+    }
+
+    function renderStory() {
+      const name = getName()
+      storyPage.textContent = storySlides[storyIndex].replaceAll('{name}', name)
+      storyPrevBtn.disabled = storyIndex === 0
+      storyPrevBtn.style.opacity = storyIndex === 0 ? '0.45' : '1'
+      storyNextBtn.textContent = storyIndex === storySlides.length - 1 ? 'เริ่มคำถาม' : 'ถัดไป'
+      storyProgress.innerHTML = storySlides
+        .map((_, index) => `<span class="story-dot${index === storyIndex ? ' active' : ''}"></span>`)
+        .join('') + `<span>${storyIndex + 1}/${storySlides.length}</span>`
+      restartPop(storyPage)
+    }
+
+    function showQuiz() {
+      if (!quizStarted) {
+        quizStarted = true
+        renderQuestions()
+      }
+      quizArea.classList.add('show')
+      quizArea.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+
+    function nextStory() {
+      if (storyIndex < storySlides.length - 1) {
+        storyIndex++
+        renderStory()
+        return
+      }
+
+      showQuiz()
+    }
+
+    function prevStory() {
+      if (storyIndex === 0) return
+      storyIndex--
+      renderStory()
+    }
+
+    function renderQuestions() {
+      const name = getName()
+      quizForm.innerHTML = ''
+
+      questions.forEach((question, questionIndex) => {
+        if (question.story) {
+          const story = document.createElement('div')
+          story.className = 'story quiz-pop'
+          story.style.setProperty('--pop-index', questionIndex)
+          story.textContent = question.story.replaceAll('{name}', name)
+          quizForm.appendChild(story)
+        }
+
+        const questionBox = document.createElement('div')
+        questionBox.className = 'question quiz-pop'
+        questionBox.style.setProperty('--pop-index', questionIndex)
+
+        const title = document.createElement('h3')
+        title.textContent = question.title.replaceAll('{name}', name)
+        questionBox.appendChild(title)
+
+        const choiceList = document.createElement('div')
+        choiceList.className = 'choice-list'
+
+        question.choices.forEach((choice, choiceIndex) => {
+          const label = document.createElement('label')
+          label.className = 'choice choice-pop'
+          label.style.setProperty('--pop-index', questionIndex)
+          label.style.setProperty('--choice-index', choiceIndex)
+
+          label.innerHTML = `
+            <input type="radio" name="q${questionIndex}" value="${choice.score}">
+            <span>
+              ${choice.text}
+            </span>
+          `
+
+          choiceList.appendChild(label)
+        })
+
+        questionBox.appendChild(choiceList)
+        quizForm.appendChild(questionBox)
+      })
+    }
+
+    function calculateResult() {
+      let totalScore = 0
+      let answered = 0
+
+      questions.forEach((_, index) => {
+        const checked = document.querySelector(`input[name="q${index}"]:checked`)
+
+        if (checked) {
+          totalScore += Number(checked.value)
+          answered++
+        }
+      })
+
+      if (answered < questions.length) {
+        warningBox.classList.add('show')
+        restartPop(warningBox, 'warning-pop')
+        resultBox.classList.remove('show')
+        return
+      }
+
+      warningBox.classList.remove('show')
+
+      const finalResult = results.find(item => totalScore >= item.min && totalScore <= item.max)
+      const name = getName()
+
+      resultScore.textContent = `${name} ได้ ${totalScore} คะแนน`
+      resultTitle.textContent = finalResult.title
+      resultSubtitle.textContent = finalResult.subtitle
+      resultDescription.textContent = finalResult.description
+
+      resultBox.classList.add('show')
+      restartPop(resultBox, 'result-pop')
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+
+    function resetQuiz() {
+      document.getElementById('quizForm').reset()
+      warningBox.classList.remove('show', 'warning-pop')
+      resultBox.classList.remove('show', 'result-pop')
+      quizArea.classList.remove('show')
+      quizForm.innerHTML = ''
+      quizStarted = false
+      storyIndex = 0
+      renderStory()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+
+    nicknameInput.addEventListener('input', updateName)
+    storyPrevBtn.addEventListener('click', prevStory)
+    storyNextBtn.addEventListener('click', nextStory)
+    document.getElementById('submitBtn').addEventListener('click', calculateResult)
+    document.getElementById('resetBtn').addEventListener('click', resetQuiz)
+
+    renderStory()
+  </script>
+
+<script>
+document.addEventListener('change', function(e){
+  if(e.target && e.target.type === 'radio'){
+    document.querySelectorAll('input[name="' + e.target.name + '"]').forEach(function(r){
+      const c = r.closest('.choice');
+      if(c) c.classList.remove('selected');
+    });
+    const selected = e.target.closest('.choice');
+    if(selected) selected.classList.add('selected');
+  }
+});
+</script>
+
+
+<script>
+document.addEventListener('click', function(e){
+  const choice = e.target.closest('.choice');
+  if(!choice) return;
+
+  const radio = choice.querySelector('input[type="radio"]');
+  if(radio){
+    radio.checked = true;
+    radio.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+});
+</script>
+
+</body>
+
+</html>
